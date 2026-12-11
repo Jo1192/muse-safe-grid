@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muse-safe-grid"
+version = "0.1.0"
+description = "Single-account, API-only task queue and minimal MCP server for Muse (safe re-implementation of the 'Muse grid' idea)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# No mandatory external dependencies: the core uses only the Python stdlib.
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[tool.setuptools.packages.find]
+include = ["safe_grid*"]
+
+[project.scripts]
+safe-grid = "cli:main"
